@@ -357,6 +357,30 @@ ul.rtbl li{margin:2px 0}
 .quote.sm{font-size:11.5px;margin:2px 0 4px}
 .rtb h3{min-height:0;margin-bottom:2px}
 
+/* v11 limits tab */
+.g5n{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
+.against{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+.ag{display:grid;grid-template-columns:78px minmax(0,1fr) 82px;gap:12px;align-items:center;padding:5px 10px;background:var(--page);border:1px solid var(--line);border-radius:8px}
+.agn{font:700 24px/1 var(--serif);color:var(--orange);white-space:nowrap}
+.agt b{display:block;font-size:13px;line-height:1.3;color:var(--ink)}
+.agt span{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}
+.agt small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.chip{justify-self:end;font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;text-align:center}
+.chip.low{background:var(--wash);color:var(--muted);border:1px solid var(--line)}
+.chip.mid{background:var(--tint-orange);color:var(--orange);border:1px solid var(--orange)}
+.aibars{display:flex;flex-direction:column;gap:7px;margin:6px 0 6px}
+.aib{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:12.5px}
+.aib i{display:block;height:14px;background:var(--wash);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.aib em{display:block;height:100%;background:var(--sec)}
+.aib b{font:700 15px var(--serif);color:var(--navy);text-align:right}
+ul.open{margin:4px 0 0;padding-left:16px;font-size:12.5px;line-height:1.4}
+ul.open li{margin:3px 0}
+details.grp{margin-top:8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:6px 14px}
+details.grp summary{font:700 13px var(--sans);color:var(--orange);cursor:pointer}
+details.grp .body{margin-top:8px}
+.grphow{font-size:12px;color:var(--muted);margin:6px 0 2px}
+@media (max-width:1000px){.g5n{grid-template-columns:1fr}.ag{grid-template-columns:64px minmax(0,1fr)}.chip{grid-column:2;justify-self:start}}
+
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:6px;color:#fff;
   padding:7px 11px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 18px rgba(42,32,30,.3)}
 #tip.on{opacity:1}
@@ -420,7 +444,7 @@ ul.rtbl li{margin:2px 0}
     </div>
     <div class="info">
       <h4>What would change our answer</h4>
-      <p>We'd change our answer if people kept buying Torchlight long after a drop launched. A store test could check this by following drop buyers to see whether they come back for the everyday line.</p>
+      <p>We'd change our answer if at least 30% of people showed, over time, that they keep buying Torchlight after a drop launched. A store test could check this by following drop buyers to see whether they come back for the everyday line.</p>
     </div>
   </div>
 
@@ -686,18 +710,75 @@ ul.rtbl li{margin:2px 0}
       <div class="src">Class survey (567 after cleaning) and A/B test (389).</div>
     </div>
   </div>
-  <div class="info sowhat"><b>So what</b><span>Any new Torchlight snack should lead with <em>flavor and heat at $2.99</em> under the Torchlight name.</span></div>
+  <div class="info sowhat"><b>So what</b><span>Any new Torchlight snack should prioritize <em>flavor and spice level at $2.99.</em></span></div>
 </section>
 
 
 <section class="tab" id="t5">
   <div class="kicker">5 · Limits &amp; Groups</div>
-  <h1 class="atitle">A few results point the other way, and AI respondents turned out to be no substitute for real ones.</h1>
+  <h1 class="atitle">The results against us are about trying once, or too small to change our answer.</h1>
   <div class="rule"></div>
-  <div class="g5">
+  <div class="g5n">
     <div class="card">
       <div class="xl">Exhibit I</div>
-      <h3>Results by group</h3>
+      <h3>What cuts against us, and how much it weakens our case</h3>
+      <div class="against">
+        <div class="ag">
+          <div class="agn">72%</div>
+          <div class="agt"><b>of Hot eaters would try a hotter snack if it were limited</b>
+            <span>84% of Very hot eaters agree. Together they are 201 of 567 people, but trying once says nothing about buying Torchlight again.</span>
+            <small>Hot ±7, n = 164 · Very hot ±12, n = 37</small></div>
+          <div class="chip mid">Moderate</div>
+        </div>
+        <div class="ag">
+          <div class="agn">16%</div>
+          <div class="agt"><b>of weekly spicy-snack buyers became regular buyers after a limited edition<sup>1</sup></b>
+            <span>Twice the overall 8.1%, but based on 45 people and about half the 30% we'd need to change our answer.</span>
+            <small>±11, n = 45</small></div>
+          <div class="chip low">Low</div>
+        </div>
+        <div class="ag">
+          <div class="agn">56.4%</div>
+          <div class="agt"><b>would try a snack they saw on social media</b>
+            <span>Trying is not buying again. When people picked between two limited editions, going viral scored only 2.37 out of 5.</span>
+            <small>±4.1, n = 567</small></div>
+          <div class="chip low">Low</div>
+        </div>
+        <div class="ag">
+          <div class="agn">11.7%</div>
+          <div class="agt"><b>of Sawtooth choices came from limited time (11.4% from a social challenge)</b>
+            <span>People preferred both, but price (51.4%) and heat (25.5%) drove far more of the choice.</span>
+            <small>Sawtooth, n = 39</small></div>
+          <div class="chip low">Low</div>
+        </div>
+      </div>
+      <div class="fn"><sup>1</sup> Question written by Section 1 Team 4.</div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="xl">Exhibit J</div>
+        <h3>Could AI respondents have stood in for real ones? No.</h3>
+        <div class="aibars">
+          <div class="aib"><span>AI look-alikes</span><i><em style="width:0%"></em></i><b>0.00</b></div>
+          <div class="aib"><span>AI twins</span><i><em style="width:16%"></em></i><b>0.16</b></div>
+          <div class="aib"><span>Regression</span><i><em style="width:29%"></em></i><b>0.29</b></div>
+        </div>
+        <div class="fn">Median correlation with real answers across 52 questions. A score of 1 would mean the AI answers moved exactly with the real ones, and 0 means no link at all.</div>
+      </div>
+      <div class="card">
+        <div class="xl">What our research could not answer</div>
+        <ul class="open">
+          <li>Whether people who try a drop keep buying Torchlight afterward, since no study tracked real repeat purchases</li>
+          <li>How a snack hotter than Hot would do, since neither study tested one</li>
+          <li>What people actually buy in stores, since every survey measured what people say</li>
+        </ul>
+      </div>
+      <div class="src srcline">Sources are the class survey (567 after cleaning), Sawtooth (39 COMM 3330 students), the A/B test (389), 9 interviews and Milestone 1 market sources.</div>
+    </div>
+  </div>
+  <details class="exp grp">
+    <summary>Check whether each result holds for every group</summary>
+    <div class="body">
       <div class="ctrls">
         <label>Group by
           <select id="grpSel">
@@ -710,34 +791,10 @@ ul.rtbl li{margin:2px 0}
         </label>
       </div>
       <div class="dfwrap"><table class="ft" id="ft"></table></div>
-      <details class="exp"><summary>How to read this table</summary><div class="body">Each cell shows the value ± the 95% margin of error, with n below it. Gray cells have fewer than 30 people, and hovering over a cell shows the details. <sup>1</sup> Question written by Section 1 Team 4.</div></details>
+      <p class="grphow">Each cell shows the value ± the 95% margin of error, with n below it. Gray cells have fewer than 30 people, and hovering over a cell shows the details. <sup>1</sup> Question written by Section 1 Team 4.</p>
       <div class="src">From the class survey (567 after cleaning).</div>
     </div>
-    <div class="col">
-      <div class="info evid">
-        <h4>Evidence against our recommendation</h4>
-        <ul>
-          <li>Hot eaters (72%, ±7, n = 164) and Very hot eaters (84%, ±12, n = 37) would try a hotter limited snack</li>
-          <li>Weekly buyers became regular buyers at 16% (±11, n = 45), twice the overall rate<sup>1</sup></li>
-          <li>56.4% ±4.1 would try a snack they saw on social media</li>
-          <li>In Sawtooth, limited time and a social challenge both raised choice</li>
-        </ul>
-        <p>These groups are small (25 to 50 respondents), and none of them measure repeat buying.</p>
-      </div>
-      <div class="card">
-        <div class="xl">Exhibit J</div>
-        <h3>Could AI respondents have stood in?</h3>
-        <div class="fn">Median correlation with real answers across 52 questions</div>
-        <div class="ai">
-          <div><b>0.00</b><span>AI look-alikes</span></div>
-          <div><b>0.16</b><span>AI twins</span></div>
-          <div><b>0.29</b><span>Regression</span></div>
-        </div>
-        <div style="font:700 16px var(--serif);color:var(--orange);margin-top:4px">No, even the best match was only 0.29.</div>
-      </div>
-      <div class="src srcline">Sources are the class survey (567 after cleaning), Sawtooth (39 COMM 3330 students), the A/B test (389), 9 interviews and Milestone 1 market sources.</div>
-    </div>
-  </div>
+  </details>
 </section>
 
 <!-- TAB 9 -->
