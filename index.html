@@ -428,7 +428,7 @@ details.grp .body{margin-top:8px}
     <button role="tab" data-tab="t2" aria-selected="false"><span class="num">2</span>Customer</button>
     <button role="tab" data-tab="t3" aria-selected="false"><span class="num">3</span>Product &amp; Price</button>
     <button role="tab" data-tab="t4" aria-selected="false"><span class="num">4</span>Reason to Believe</button>
-    <button role="tab" data-tab="t5" aria-selected="false"><span class="num">5</span>Limits &amp; Groups</button>
+    <button role="tab" data-tab="t5" aria-selected="false"><span class="num">5</span>Limits of Evidence</button>
     <span class="sep" aria-hidden="true"></span>
     <button role="tab" data-tab="t6" aria-selected="false">Appendix</button>
   </nav>
@@ -634,7 +634,7 @@ details.grp .body{margin-top:8px}
     <div class="tiles4 two">
       <div class="tile"><div class="t">~42%</div><div class="l">Frito-Lay + Barcel share of spicy items (brief claimed 75%)</div></div>
       <div class="tile"><div class="t">$2.4B vs. $5B</div><div class="l">Segment size, brief versus Conagra (different definitions)</div></div>
-      <div class="tile"><div class="t">6.9%</div><div class="l">Salty snack growth (brief claimed 15% for spicy, no source)</div></div>
+      <div class="tile"><div class="t">6.9%</div><div class="l">Salty snack growth. The brief's 15% measured how popular spicy and global flavors are, not sales growth</div></div>
       <div class="tile"><div class="t">+7.7% / −1.9%</div><div class="l">Potato chips, dollars versus units (Milestone 1 market sources)</div></div>
     </div>
   </div>
@@ -661,11 +661,12 @@ details.grp .body{margin-top:8px}
       <h3>How each feature changed likelihood to buy, compared with a Mild, $2.99, no-protein, classic chili snack</h3>
       <div class="radio" role="group" aria-label="Respondent group">
         <button id="cAll" aria-pressed="true">All respondents (567)</button>
-        <button id="cHot" aria-pressed="false">Hot &amp; Very-hot eaters (201)</button>
+        <button id="cHot" aria-pressed="false">Hot eaters (201)</button>
+        <button id="cSeg" aria-pressed="false">Target segment (112)</button>
       </div>
       <div class="legend"><span><i style="background:var(--orange)"></i>Clearly hurts</span><span><i style="background:var(--sec)"></i>Clearly helps</span><span><i style="background:var(--cool)"></i>No clear effect</span></div>
       <div id="chartC"></div>
-      <div class="fn">Change on a 1 to 5 scale. Whiskers show ±1.96×SE. Price outweighed heat about 3 to 1, and neither study tested anything hotter than Hot.</div>
+      <div class="fn" id="cNote">Change on a 1 to 5 scale. Whiskers show ±1.96×SE. Price outweighed heat about 3 to 1, and neither study tested anything hotter than Hot.</div>
       <div class="src">From the class survey (567 after cleaning).</div>
     </div>
   </div>
@@ -676,7 +677,7 @@ details.grp .body{margin-top:8px}
 <!-- TAB 7 -->
 <section class="tab" id="t4">
   <div class="kicker">4 · Reason to Believe</div>
-  <h1 class="atitle">People buy flavor that justifies the heat from a brand they trust, and scarcity and buzz did not test as reasons to buy.</h1>
+  <h1 class="atitle">People buy flavor that justifies the heat from a brand they trust, and limited or trending versions helped only a little.</h1>
   <div class="rule"></div>
   <div class="g3c">
     <div class="card chart rtb">
@@ -715,7 +716,7 @@ details.grp .body{margin-top:8px}
 
 
 <section class="tab" id="t5">
-  <div class="kicker">5 · Limits &amp; Groups</div>
+  <div class="kicker">5 · Limits of Evidence</div>
   <h1 class="atitle">The results against us are about trying once, or too small to change our answer.</h1>
   <div class="rule"></div>
   <div class="g5n">
@@ -2747,11 +2748,14 @@ function ciTxt(lo,hi,d){ return '['+fm(lo,d)+', '+fm(hi,d)+']'; }
 /* Chart C */
 var CDATA={
   all:{n:567,rows:[['Medium heat',-0.04,0.03],['Hot heat',-0.27,0.04],['$4.49',-0.54,0.03],['$5.99',-0.73,0.04],['6g protein',0.10,0.02],['12g protein',0.12,0.03],['Korean chili crisp',0.09,0.04],['Chili lime',-0.01,0.04]]},
+  seg:{n:112,rows:[['$5.99',-0.78,null],['Hot heat',0.22,null],['12g protein',0.28,null],['Korean chili crisp',0.41,null]]},
   hot:{n:201,rows:[['Medium heat',0.16,0.04],['Hot heat',0.27,0.05],['$4.49',-0.63,0.06],['$5.99',-0.86,0.08],['6g protein',0.14,0.04],['12g protein',0.17,0.04],['Korean chili crisp',0.17,0.07],['Chili lime',-0.05,0.07]]}
 };
 function renderC(k){
   var d=CDATA[k];
   var rows=d.rows.map(function(r){
+    if(r[2]===null) return {label:r[0],v:r[1],lo:r[1],hi:r[1],c:(r[1]<0?HI:SEC),val:fm(r[1],2,true)+' (p \u2264 0.014)',
+      tip:'<b>'+r[0]+'</b> vs. baseline<br>Change '+fm(r[1],2,true)+'<br>Statistically significant (p \u2264 0.014)<br>n = '+d.n+' in the target segment'};
     var lo=r[1]-1.96*r[2], hi=r[1]+1.96*r[2];
     var c=COOL; if(lo>0) c=SEC; else if(hi<0) c=HI;
     return {label:r[0],v:r[1],lo:lo,hi:hi,c:c,val:fm(r[1],2,true)+' (SE '+r[2].toFixed(2)+')',
@@ -2761,9 +2765,17 @@ function renderC(k){
     tfmt:function(t){return fm(t,2);},W:620,labelW:140,valW:130,rowH:24,aria:'Snack-card regression coefficients'});
   document.getElementById('cAll').setAttribute('aria-pressed',k==='all');
   document.getElementById('cHot').setAttribute('aria-pressed',k==='hot');
+  document.getElementById('cSeg').setAttribute('aria-pressed',k==='seg');
+  document.getElementById('cNote').textContent=NOTES[k];
 }
+var NOTES={
+  all:'Change on a 1 to 5 scale. Whiskers show \u00b11.96\u00d7SE. Price outweighed heat about 3 to 1, and neither study tested anything hotter than Hot.',
+  hot:'Change on a 1 to 5 scale. Whiskers show \u00b11.96\u00d7SE. Neither study tested anything hotter than Hot.',
+  seg:'Change on a 1 to 5 scale for our target segment (deck slide 7). All four effects are significant (p \u2264 0.014), and price costs this segment 3.5 times what Hot heat adds. Standard errors were not reported.'
+};
 document.getElementById('cAll').addEventListener('click',function(){renderC('all');});
 document.getElementById('cHot').addEventListener('click',function(){renderC('hot');});
+document.getElementById('cSeg').addEventListener('click',function(){renderC('seg');});
 renderC('all');
 
 /* Chart D */
@@ -2981,7 +2993,7 @@ renderC('all');
 
 /* Appendix */
 (function(){
-  var META={"survey": {"label": "Class survey, all 574 respondents (CSV)", "desc": "This is the class survey file as exported, with all 574 respondents (the dashboard uses the 567 left after cleaning). Blank cells are questions a person skipped or never saw.", "rows": 574, "cols": 118}, "real": {"label": "S2T4 real respondents, 152 (CSV)", "desc": "Real answers from the 152 respondents held back for the synthetic respondents assignment. Only 26 of them saw our S2T4 questions, which is why those columns are mostly blank.", "rows": 152, "cols": 95}, "look": {"label": "S2T4 AI look-alikes, 152 (CSV)", "desc": "Each of these 152 AI look-alikes was given three traits, listed in the last three columns, and every one of them answered our S2T4 questions.", "rows": 152, "cols": 98}, "twin": {"label": "S2T4 AI twins, 152 (CSV)", "desc": "152 AI twins, all of whom answered our S2T4 questions. None of them has an answer in the heat column.", "rows": 152, "cols": 95}, "reg": {"label": "S2T4 regression predictions, 152 (CSV)", "desc": "What our regression model predicted for the same 152 respondent numbers, written as numbers instead of answer text. The S2T4 columns stay blank for the 126 people who never saw those questions.", "rows": 152, "cols": 62}, "util": {"label": "Sawtooth utilities (Excel)", "desc": "Sawtooth utilities for each attribute level, from 39 respondents. A higher number makes a snack more appealing, and the last two columns give the 95% confidence interval.", "rows": 10, "cols": 8}, "imp": {"label": "Sawtooth importances (Excel)", "desc": "How much each attribute drove choices in the Sawtooth study (39 respondents), as a share of 1, with the 95% confidence interval in the last two columns.", "rows": 4, "cols": 6}, "ab": {"label": "A/B test data, 389 respondents (CSV)", "desc": "One row per A/B test respondent, with the ad variant they saw (1 or 2) and how likely they said they were to try the snack on a 1 to 7 scale.", "rows": 389, "cols": 3}, "trans": {"label": "Interview transcripts, 9 respondents (CSV)", "desc": "One row for each interview question we asked the 9 people we interviewed. It has our question and instructions to the interviewer, each answer and follow-up, and the whole exchange in order.", "rows": 27, "cols": 12}, "lpxh": {"label": "Last purchase by heat tolerance table (Excel)", "desc": "The table behind the Limits and Groups tab, split by when people last bought a spicy snack and how much heat they can handle. Each cell gives the result, its 95% margin of error and the number of respondents.", "rows": 7, "cols": 12}};
+  var META={"survey": {"label": "Class survey, all 574 respondents (CSV)", "desc": "This is the class survey file as exported, with all 574 respondents (the dashboard uses the 567 left after cleaning). Blank cells are questions a person skipped or never saw.", "rows": 574, "cols": 118}, "real": {"label": "S2T4 real respondents, 152 (CSV)", "desc": "Real answers from the 152 respondents held back for the synthetic respondents assignment. Only 26 of them saw our S2T4 questions, which is why those columns are mostly blank.", "rows": 152, "cols": 95}, "look": {"label": "S2T4 AI look-alikes, 152 (CSV)", "desc": "Each of these 152 AI look-alikes was given three traits, listed in the last three columns, and every one of them answered our S2T4 questions.", "rows": 152, "cols": 98}, "twin": {"label": "S2T4 AI twins, 152 (CSV)", "desc": "152 AI twins, all of whom answered our S2T4 questions. None of them has an answer in the heat column.", "rows": 152, "cols": 95}, "reg": {"label": "S2T4 regression predictions, 152 (CSV)", "desc": "What our regression model predicted for the same 152 respondent numbers, written as numbers instead of answer text. The S2T4 columns stay blank for the 126 people who never saw those questions.", "rows": 152, "cols": 62}, "util": {"label": "Sawtooth utilities (Excel)", "desc": "Sawtooth utilities for each attribute level, from 39 respondents. A higher number makes a snack more appealing, and the last two columns give the 95% confidence interval.", "rows": 10, "cols": 8}, "imp": {"label": "Sawtooth importances (Excel)", "desc": "How much each attribute drove choices in the Sawtooth study (39 respondents), as a share of 1, with the 95% confidence interval in the last two columns.", "rows": 4, "cols": 6}, "ab": {"label": "A/B test data, 389 respondents (CSV)", "desc": "One row per A/B test respondent, with the ad variant they saw (1 or 2) and how likely they said they were to try the snack on a 1 to 7 scale.", "rows": 389, "cols": 3}, "trans": {"label": "Interview transcripts, 9 respondents (CSV)", "desc": "One row for each interview question we asked the 9 people we interviewed. It has our question and instructions to the interviewer, each answer and follow-up, and the whole exchange in order.", "rows": 27, "cols": 12}, "lpxh": {"label": "Last purchase by heat tolerance table (Excel)", "desc": "The table behind the Limits of Evidence tab, split by when people last bought a spicy snack and how much heat they can handle. Each cell gives the result, its 95% margin of error and the number of respondents.", "rows": 7, "cols": 12}};
   var sel=document.getElementById('appSel');
   var surv=document.getElementById('appSurvey'), rawBox=document.getElementById('appRaw');
   var tbl=document.getElementById('rawTable'), range=document.getElementById('rawRange');
