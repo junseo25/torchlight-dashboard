@@ -439,6 +439,26 @@ a.rel b{font:700 13.5px/1.25 var(--serif);color:var(--ink)}
 @media (max-width:900px){.relgrid{grid-template-columns:1fr}}
 
 .pmfn{margin-top:2px}
+/* v22 Sawtooth tables */
+.sawsub{margin:-4px 0 6px;font-size:13px;color:var(--muted)}
+.sawgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px}
+table.sawt{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:4px}
+table.sawt th{font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:2px solid var(--ink)}
+table.sawt td{padding:5px 6px;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+table.sawt .nm{text-align:right;font-variant-numeric:tabular-nums}
+table.sawt tr.grp td{border-top:1px solid var(--muted)}
+table.sawt tr.tot td{font-weight:700;color:var(--orange);border-top:2px solid var(--ink)}
+table.sawt td:first-child{font-weight:600}
+.barc{width:26%;min-width:80px;position:relative}
+.sbarh{display:block;height:10px;background:var(--brand);border-radius:2px}
+.barc.div{height:22px}
+.barc .mid{position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:var(--muted)}
+.ubar{position:absolute;top:7px;height:9px;border-radius:2px}
+.ubar.pos{background:var(--sec)}
+.ubar.neg{background:var(--brand)}
+.sawnote{font-size:11.5px;color:var(--muted);margin:4px 0 10px}
+@media (max-width:1000px){.sawgrid{grid-template-columns:1fr}}
+
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:6px;color:#fff;
   padding:7px 11px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 18px rgba(42,32,30,.3)}
 #tip.on{opacity:1}
@@ -886,6 +906,7 @@ a.rel b{font:700 13.5px/1.25 var(--serif);color:var(--ink)}
     <select id="appSel" aria-label="Choose what to view">
       <optgroup label="Tabulated results">
         <option value="tab" selected>Survey results by question, with every answer option</option>
+        <option value="saw">Sawtooth conjoint results, CBC1 attribute summary</option>
       </optgroup>
       <optgroup label="Evidence">
         <option value="qa0">Trying a limited edition once won't pay for a $12 million line</option>
@@ -956,6 +977,51 @@ a.rel b{font:700 13.5px/1.25 var(--serif);color:var(--ink)}
       <div class="qaev" id="msEv"></div>
       <div class="msimgs" id="msImg"></div>
       <div class="mslinks"><a class="more" id="msPdf" target="_blank" rel="noopener">Open the original PDF</a><a class="more" href="#" id="msGo"></a></div>
+    </div>
+  </div>
+  <div class="qawrap" id="appSaw" hidden>
+    <div class="qacard sawcard">
+      <h2 class="qastate">Sawtooth conjoint results</h2>
+      <p class="sawsub">CBC1 attribute summary for the Extreme-Heat Drop choice study, N = 39 respondents. Tables are built straight from the team's Excel file.</p>
+      <div class="sawgrid">
+        <div>
+          <div class="qaevh">Table 1 · What drove the choice</div>
+          <div class="scroll"><table class="sawt">
+            <thead><tr><th>Attribute</th><th class="nm">Importance</th><th class="nm">SE</th><th class="nm">95% CI</th><th></th></tr></thead>
+            <tbody><tr><td>Price</td><td class="nm">51.4%</td><td class="nm">2.6</td><td class="nm">[46.2%, 56.6%]</td><td class="barc"><span class="sbarh" style="width:85.7%"></span></td></tr>
+<tr><td>Heat Level</td><td class="nm">25.5%</td><td class="nm">3.0</td><td class="nm">[19.5%, 31.5%]</td><td class="barc"><span class="sbarh" style="width:42.5%"></span></td></tr>
+<tr><td>Trending social media challenge</td><td class="nm">11.4%</td><td class="nm">1.1</td><td class="nm">[9.2%, 13.6%]</td><td class="barc"><span class="sbarh" style="width:19.1%"></span></td></tr>
+<tr><td>Limited time only</td><td class="nm">11.7%</td><td class="nm">1.3</td><td class="nm">[9.0%, 14.4%]</td><td class="barc"><span class="sbarh" style="width:19.5%"></span></td></tr></tbody>
+          </table></div>
+          <div class="qaevh">Table 3 · Value of Mild over Hot</div>
+          <div class="scroll"><table class="sawt">
+            <tbody>
+              <tr><td>Utility range, Mild minus Hot</td><td class="nm">48.91</td></tr>
+              <tr><td>Utility lost per dollar, $2.99 to $5.99</td><td class="nm">68.54</td></tr>
+              <tr class="tot"><td>Value of Mild over Hot, per bag</td><td class="nm">$0.71</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sawnote">Table 3 is our calculation from Table 2. It assumes a dollar is worth the same to people anywhere from $2.99 to $5.99.</p>
+        </div>
+        <div>
+          <div class="qaevh">Table 2 · How each level moved a snack's appeal</div>
+          <div class="scroll"><table class="sawt">
+            <thead><tr><th>Attribute</th><th>Level</th><th class="nm">Utility</th><th class="nm">SE</th><th class="nm">95% CI</th><th></th></tr></thead>
+            <tbody><tr class="grp"><td>Price</td><td>$2.99</td><td class="nm">90.98</td><td class="nm">4.99</td><td class="nm">[80.89, 101.08]</td><td class="barc div"><span class="mid"></span><span class="ubar pos" style="left:50.0%;width:35.0%"></span></td></tr>
+<tr><td></td><td>$3.49</td><td class="nm">23.65</td><td class="nm">2.95</td><td class="nm">[17.69, 29.62]</td><td class="barc div"><span class="mid"></span><span class="ubar pos" style="left:50.0%;width:9.1%"></span></td></tr>
+<tr><td></td><td>$5.99</td><td class="nm">−114.64</td><td class="nm">5.69</td><td class="nm">[−126.15, −103.12]</td><td class="barc div"><span class="mid"></span><span class="ubar neg" style="left:5.9%;width:44.1%"></span></td></tr>
+<tr class="grp"><td>Heat Level</td><td>Mild</td><td class="nm">24.46</td><td class="nm">9.36</td><td class="nm">[5.52, 43.40]</td><td class="barc div"><span class="mid"></span><span class="ubar pos" style="left:50.0%;width:9.4%"></span></td></tr>
+<tr><td></td><td>Hot</td><td class="nm">−24.46</td><td class="nm">9.36</td><td class="nm">[−43.40, −5.52]</td><td class="barc div"><span class="mid"></span><span class="ubar neg" style="left:40.6%;width:9.4%"></span></td></tr>
+<tr class="grp"><td>Trending social media challenge</td><td>Yes</td><td class="nm">21.28</td><td class="nm">2.56</td><td class="nm">[16.10, 26.46]</td><td class="barc div"><span class="mid"></span><span class="ubar pos" style="left:50.0%;width:8.2%"></span></td></tr>
+<tr><td></td><td>No</td><td class="nm">−21.28</td><td class="nm">2.56</td><td class="nm">[−26.46, −16.10]</td><td class="barc div"><span class="mid"></span><span class="ubar neg" style="left:41.8%;width:8.2%"></span></td></tr>
+<tr class="grp"><td>Limited time only</td><td>Yes</td><td class="nm">22.47</td><td class="nm">2.87</td><td class="nm">[16.67, 28.27]</td><td class="barc div"><span class="mid"></span><span class="ubar pos" style="left:50.0%;width:8.6%"></span></td></tr>
+<tr><td></td><td>No</td><td class="nm">−22.47</td><td class="nm">2.87</td><td class="nm">[−28.27, −16.67]</td><td class="barc div"><span class="mid"></span><span class="ubar neg" style="left:41.4%;width:8.6%"></span></td></tr>
+<tr class="grp"><td>None option</td><td>None option</td><td class="nm">−49.36</td><td class="nm">10.70</td><td class="nm">[−71.02, −27.70]</td><td class="barc div"><span class="mid"></span><span class="ubar neg" style="left:31.0%;width:19.0%"></span></td></tr></tbody>
+          </table></div>
+          <p class="sawnote">Utilities are zero-centered within each attribute. Bars to the right made a snack more appealing. The None option is the appeal of choosing none of the snacks shown.</p>
+        </div>
+      </div>
+      <div class="mslinks"><a class="more" href="data/CBC1_Attribute_Summary.xlsx" id="sawXl">Download the original Excel file</a><a class="more" href="#" id="sawGo">See it on tab 1.3</a></div>
     </div>
   </div>
   <div class="rawwrap" id="appRaw" hidden>
@@ -3115,7 +3181,7 @@ renderC('all');
 
 /* Related appendix on every tab */
 (function(){
-  var REL={"t1": [["qa0", "The 72%, 8.1% and 88.2% side by side"], ["qa1", "Where the 30% bar in \"What would change our answer\" comes from"], ["qa2", "Backs the closest option named in the table"], ["ms3", "How we got from 574 to the 567 respondents behind every survey number"], ["survey", "Every raw answer behind the headline numbers"]], "e1": [["sv:S1T4_Q1", "Every answer to the repeat-buying question, with margins of error"], ["qa3", "Shows the 8.1% stays far below 30% even at the top of its range"], ["qa14", "The one group that sticks more often, and why it still is not enough"], ["sv:S1T4_Q2b", "What buyers wrote about how the limited edition changed their buying"], ["trans", "The interviews behind the two interview quotes"]], "e2": [["sv:S2T4_Q3", "The full answer split behind the 70.4%"], ["sv:S2T4_Q2", "All eight factors with their means and confidence intervals"], ["qa4", "Why brand trust favors the Torchlight name"], ["qa5", "How social media drives trial but not choice"], ["ms1", "Why we wrote these three questions and what each was meant to show"]], "e3": [["ms7", "The scanned conjoint sheet with every utility and the $0.71 math"], ["util", "Every Sawtooth utility with its confidence interval"], ["imp", "The importance shares behind Exhibit D"], ["qa6", "The $0.71 calculation, step by step"], ["qa7", "How the 574-person survey backs the 39-person study"]], "t2": [["ms5", "Where the segments, the table numbers and the perceptual map come from"], ["qa9", "Why Open-Minded Experimenters are the target"], ["qa10", "How the segments were built and tested"], ["ms0", "The market sources behind the market check tiles"], ["qa11", "What the brief's 15% actually measured"]], "t3": [["sv:cards", "Every answer for the nine snack cards behind Exhibit G"], ["qa2", "Why the closest option is a Hot Korean chili crisp at $2.99"], ["qa8", "Why heat lovers still need the $2.99 price"], ["ms7", "Sawtooth's price utilities, which point the same way"]], "t4": [["ms2", "The two ads we tested and the decision rule we set"], ["ms4", "The full A/B result behind the −0.03"], ["ab", "Every A/B rating from all 389 respondents"], ["qa12", "Evidence that the label did not raise trial"], ["qa13", "Evidence that partners beat celebrities"], ["ms0", "The Paqui One Chip Challenge precedent behind the safety note"]], "t5": [["lpxh", "The full table behind the group check"], ["ms6", "How the AI respondents were compared with real ones"], ["real", "The real answers the AI respondents were checked against"], ["qa15", "Why AI respondents could not replace real ones"], ["qa14", "The weekly buyer result in more detail"], ["qa16", "Why stated intent is the biggest limit"]]};
+  var REL={"t1": [["qa0", "The 72%, 8.1% and 88.2% side by side"], ["qa1", "Where the 30% bar in \"What would change our answer\" comes from"], ["qa2", "Backs the closest option named in the table"], ["ms3", "How we got from 574 to the 567 respondents behind every survey number"], ["survey", "Every raw answer behind the headline numbers"]], "e1": [["sv:S1T4_Q1", "Every answer to the repeat-buying question, with margins of error"], ["qa3", "Shows the 8.1% stays far below 30% even at the top of its range"], ["qa14", "The one group that sticks more often, and why it still is not enough"], ["sv:S1T4_Q2b", "What buyers wrote about how the limited edition changed their buying"], ["trans", "The interviews behind the two interview quotes"]], "e2": [["sv:S2T4_Q3", "The full answer split behind the 70.4%"], ["sv:S2T4_Q2", "All eight factors with their means and confidence intervals"], ["qa4", "Why brand trust favors the Torchlight name"], ["qa5", "How social media drives trial but not choice"], ["ms1", "Why we wrote these three questions and what each was meant to show"]], "e3": [["ms7", "The scanned conjoint sheet with every utility and the $0.71 math"], ["util", "Every Sawtooth utility with its confidence interval"], ["saw", "Formatted Sawtooth tables behind Exhibits D and E, with the $0.71 math"], ["qa6", "The $0.71 calculation, step by step"], ["qa7", "How the 574-person survey backs the 39-person study"]], "t2": [["ms5", "Where the segments, the table numbers and the perceptual map come from"], ["qa9", "Why Open-Minded Experimenters are the target"], ["qa10", "How the segments were built and tested"], ["ms0", "The market sources behind the market check tiles"], ["qa11", "What the brief's 15% actually measured"]], "t3": [["sv:cards", "Every answer for the nine snack cards behind Exhibit G"], ["qa2", "Why the closest option is a Hot Korean chili crisp at $2.99"], ["qa8", "Why heat lovers still need the $2.99 price"], ["ms7", "Sawtooth's price utilities, which point the same way"]], "t4": [["ms2", "The two ads we tested and the decision rule we set"], ["ms4", "The full A/B result behind the −0.03"], ["ab", "Every A/B rating from all 389 respondents"], ["qa12", "Evidence that the label did not raise trial"], ["qa13", "Evidence that partners beat celebrities"], ["ms0", "The Paqui One Chip Challenge precedent behind the safety note"]], "t5": [["lpxh", "The full table behind the group check"], ["ms6", "How the AI respondents were compared with real ones"], ["real", "The real answers the AI respondents were checked against"], ["qa15", "Why AI respondents could not replace real ones"], ["qa14", "The weekly buyer result in more detail"], ["qa16", "Why stated intent is the biggest limit"]]};
   var sel=document.getElementById('appSel');
   function label(v){
     if(v.indexOf('sv:')===0) return null;
@@ -3224,6 +3290,7 @@ document.getElementById('msGo').addEventListener('click',function(e){ e.preventD
 document.getElementById('msPrev').addEventListener('click',function(){ if(msCur>0){ var sel=document.getElementById('appSel'); sel.value='ms'+(msCur-1); sel.dispatchEvent(new Event('change')); } });
 document.getElementById('msNext').addEventListener('click',function(){ if(msCur<MS.length-1){ var sel=document.getElementById('appSel'); sel.value='ms'+(msCur+1); sel.dispatchEvent(new Event('change')); } });
 
+document.getElementById('sawGo').addEventListener('click',function(e){ e.preventDefault(); var b=document.querySelector('nav button[data-tab="e3"]'); if(b) b.click(); });
 /* Appendix */
 (function(){
   var META={"survey": {"label": "Class survey, all 574 respondents (CSV)", "desc": "This is the class survey file as exported, with all 574 respondents (the dashboard uses the 567 left after cleaning). Blank cells are questions a person skipped or never saw.", "rows": 574, "cols": 118}, "real": {"label": "S2T4 real respondents, 152 (CSV)", "desc": "Real answers from the 152 respondents held back for the synthetic respondents assignment. Only 26 of them saw our S2T4 questions, which is why those columns are mostly blank.", "rows": 152, "cols": 95}, "look": {"label": "S2T4 AI look-alikes, 152 (CSV)", "desc": "Each of these 152 AI look-alikes was given three traits, listed in the last three columns, and every one of them answered our S2T4 questions.", "rows": 152, "cols": 98}, "twin": {"label": "S2T4 AI twins, 152 (CSV)", "desc": "152 AI twins, all of whom answered our S2T4 questions. None of them has an answer in the heat column.", "rows": 152, "cols": 95}, "reg": {"label": "S2T4 regression predictions, 152 (CSV)", "desc": "What our regression model predicted for the same 152 respondent numbers, written as numbers instead of answer text. The S2T4 columns stay blank for the 126 people who never saw those questions.", "rows": 152, "cols": 62}, "util": {"label": "Sawtooth utilities (Excel)", "desc": "Sawtooth utilities for each attribute level, from 39 respondents. A higher number makes a snack more appealing, and the last two columns give the 95% confidence interval.", "rows": 10, "cols": 8}, "imp": {"label": "Sawtooth importances (Excel)", "desc": "How much each attribute drove choices in the Sawtooth study (39 respondents), as a share of 1, with the 95% confidence interval in the last two columns.", "rows": 4, "cols": 6}, "ab": {"label": "A/B test data, 389 respondents (CSV)", "desc": "One row per A/B test respondent, with the ad variant they saw (1 or 2) and how likely they said they were to try the snack on a 1 to 7 scale.", "rows": 389, "cols": 3}, "trans": {"label": "Interview transcripts, 9 respondents (CSV)", "desc": "One row for each interview question we asked the 9 people we interviewed. It has our question and instructions to the interviewer, each answer and follow-up, and the whole exchange in order.", "rows": 27, "cols": 12}, "lpxh": {"label": "Last purchase by heat tolerance table (Excel)", "desc": "The table behind the Limits of Evidence tab, split by when people last bought a spicy snack and how much heat they can handle. Each cell gives the result, its 95% margin of error and the number of respondents.", "rows": 7, "cols": 12}};
@@ -3270,6 +3337,8 @@ document.getElementById('msNext').addEventListener('click',function(){ if(msCur<
     var msBox=document.getElementById('appMS'); msBox.hidden=(v.indexOf('ms')!==0);
     if(v.indexOf('ms')===0){ surv.hidden=true; rawBox.hidden=true; showMS(+v.slice(2)); return; }
     if(v.indexOf('qa')===0){ surv.hidden=true; rawBox.hidden=true; showQA(+v.slice(2)); return; }
+    document.getElementById('appSaw').hidden=(v!=='saw');
+    if(v==='saw'){ surv.hidden=true; rawBox.hidden=true; return; }
     if(v==='tab'){ surv.hidden=false; rawBox.hidden=true; return; }
     surv.hidden=true; rawBox.hidden=false; cur=v; page=0;
     document.getElementById('rawName').textContent=META[v].label;
