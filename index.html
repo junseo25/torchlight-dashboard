@@ -381,6 +381,18 @@ details.grp .body{margin-top:8px}
 .grphow{font-size:12px;color:var(--muted);margin:6px 0 2px}
 @media (max-width:1000px){.g5n{grid-template-columns:1fr}.ag{grid-template-columns:64px minmax(0,1fr)}.chip{grid-column:2;justify-self:start}}
 
+/* v13 board questions */
+.qawrap{flex:1;min-height:0;overflow:auto;padding-right:4px}
+.qaintro{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.qagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:stretch}
+.qah{grid-column:1 / -1;margin:8px 0 0;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.qah:first-child{margin-top:0}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.qaq{font:700 13.5px/1.3 var(--serif);color:var(--ink)}
+.qat{font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+.qa p{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink)}
+@media (max-width:800px){.qagrid{grid-template-columns:1fr}}
+
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:6px;color:#fff;
   padding:7px 11px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 18px rgba(42,32,30,.3)}
 #tip.on{opacity:1}
@@ -801,13 +813,16 @@ details.grp .body{margin-top:8px}
 <!-- TAB 9 -->
 <section class="tab" id="t6">
   <div class="kicker">Appendix</div>
-  <h1 class="atitle">Survey results by question and the raw data files behind them.</h1>
+  <h1 class="atitle">Board questions, survey results and the raw data behind them.</h1>
   <div class="rule"></div>
   <div class="apptool">
     <label for="appSel">View</label>
     <select id="appSel" aria-label="Choose what to view">
+      <optgroup label="Presenter prep">
+        <option value="qa">Likely board questions and our answers</option>
+      </optgroup>
       <optgroup label="Tabulated results">
-        <option value="tab">Survey results by question, with every answer option</option>
+        <option value="tab" selected>Survey results by question, with every answer option</option>
       </optgroup>
       <optgroup label="Raw data files">
         <option value="survey">Class survey, all 574 respondents (CSV)</option>
@@ -829,6 +844,28 @@ details.grp .body{margin-top:8px}
       <div class="qscroll" id="qscroll"></div>
     </div>
     <div class="qmain" id="qmain"></div>
+  </div>
+  <div class="qawrap" id="appQA" hidden>
+    <p class="qaintro">Questions the board is likely to ask, with the answer we would give and the tab that backs it up.</p>
+    <div class="qagrid">
+      <div class="qa"><div class="qat">1 · The recommendation</div><div class="qaq">If 72% of Hot eaters would try a hotter limited snack, why not fund it?</div><p>Trying once isn't what a $12 million line needs. Only 8.1% of limited-edition buyers went on to buy that brand regularly, and of the 76 people who actually bought one, 88.2% were either regulars already or didn't stick.</p></div>
+      <div class="qa"><div class="qat">1 · The recommendation</div><div class="qaq">What would change your mind?</div><p>Evidence that at least 30% of people keep buying Torchlight over time after a drop launches. A store test that follows drop buyers and checks whether they come back for the everyday line would give us that, and it costs far less than a production line.</p></div>
+      <div class="qa"><div class="qat">1 · The recommendation</div><div class="qaq">If not the drop, what should Torchlight do instead?</div><p>The closest option is a Hot Korean chili crisp with a protein claim, sold under the Torchlight name at $2.99. Our target segment rewarded Korean chili crisp (+0.41), 12g protein (+0.28) and Hot heat (+0.22), while a $5.99 price cost them 0.78 points.</p></div>
+      <div class="qa"><div class="qat">1.1 · Repeat buying</div><div class="qaq">Isn't 8.1% based on a small group?</div><p>It's 9 of 111 people, with a margin of error of ±5.1, so the true rate is probably somewhere between 3% and 13%. Even the top of that range is far below the 30% that would change our answer.</p></div>
+      <div class="qa"><div class="qat">1.2 · Familiar brands</div><div class="qaq">Torchlight isn't Doritos. Doesn't the 70.4% for known brands work against us too?</div><p>It works against launching anything as a buzzy unknown, which is exactly what a separate drop brand would be. Whatever trust Torchlight has built, a new snack should carry the Torchlight name and borrow it.</p></div>
+      <div class="qa"><div class="qat">1.2 · Familiar brands</div><div class="qaq">56.4% say they'd try a snack they saw on social media. Doesn't viral marketing work?</div><p>It gets people to try something once. When people actually chose between two limited editions at the same price, going viral scored 2.37 out of 5 against 4.68 for flavor, and only 12.2% picked the unknown trending brand.</p></div>
+      <div class="qa"><div class="qat">1.3 · Price over heat</div><div class="qaq">Where does the $0.71 come from?</div><p>In Sawtooth, Mild beat Hot by 48.9 utility points, and each dollar between $2.99 and $5.99 cost about 68.5 points. Dividing one by the other gives $0.71 a bag. It assumes a dollar is worth the same to people across that whole price range.</p></div>
+      <div class="qa"><div class="qat">1.3 · Price over heat</div><div class="qaq">Sawtooth only had 39 students. Why trust it?</div><p>On its own we wouldn't lean on it much. The class survey of 567 points the same way, though. Price per bag (3.85) and heat level (3.62) were two of the three most important factors out of seven, and all three $2.99 snacks beat every pricier one.</p></div>
+      <div class="qa"><div class="qat">1.3 · Price over heat</div><div class="qaq">Heat lovers prefer Hot. Isn't recommending Mild wrong for them?</div><p>For heat lovers, yes. Hot raised purchase likelihood by 0.27 among Hot and Very-hot eaters and by 0.22 in our target segment. A $5.99 price cut it by 0.86 and 0.78, though, so for them the spice can go up but the price shouldn't. Nothing hotter than Hot was tested.</p></div>
+      <div class="qa"><div class="qat">2 · Customer</div><div class="qaq">Why target Open-Minded Experimenters if they're only about 1 in 5 people?</div><p>They're the only group that isn't tied to familiar brands (3.91 out of 7, against 5.91 and 5.77 for the others), and they have the most Very hot eaters at 17.0%. Their size is also part of why we say no to a $12 million line, since the audience that wants this product is narrow.</p></div>
+      <div class="qa"><div class="qat">2 · Customer</div><div class="qaq">How did you build the segments?</div><p>We ran k-means clustering on the 432 respondents who like Medium, Hot or Very hot heat. The three groups differ in how much heat they can take (chi-square p &lt; 0.001) but not by gender (p = 0.19) or income (p = 0.97).</p></div>
+      <div class="qa"><div class="qat">2 · Customer</div><div class="qaq">The brief says spicy snacks are growing 15% a year. Doesn't that change things?</div><p>That 15% measured how popular spicy and global flavors are, not sales. Salty snacks grew 6.9%, and potato chip dollars rose 7.7% while units fell 1.9%, which suggests higher prices rather than more bags sold.</p></div>
+      <div class="qa"><div class="qat">4 · Reason to believe</div><div class="qaq">Doesn't a "Limited Edition" label create urgency?</div><p>Not in our A/B test. The label changed likelihood to try by −0.03 points (95% CI [−0.37, 0.30], p = 0.85) across 194 people who saw it and 195 who didn't. In Sawtooth people did lean toward the limited-time version, but it explained only 11.7% of the choice.</p></div>
+      <div class="qa"><div class="qat">4 · Reason to believe</div><div class="qaq">What about a celebrity or influencer collaboration?</div><p>Celebrity collaboration scored lowest of eight factors at 1.90 out of 5. Only 2 of 111 people ranked a celebrity first, and the same for a social media creator. Another snack or food brand (34.2%) and a restaurant (31.5%) were the collaborations people wanted.</p></div>
+      <div class="qa"><div class="qat">5 · Limits of evidence</div><div class="qaq">Weekly buyers became regulars at 16%. Isn't that a promising group?</div><p>It's twice the overall rate, but it rests on 45 people with a margin of error of ±11, and it's still about half the 30% we'd need. It's worth watching in a store test, not a reason to fund the line.</p></div>
+      <div class="qa"><div class="qat">5 · Limits of evidence</div><div class="qaq">Why not use AI respondents to test more ideas cheaply?</div><p>We checked. Across 52 questions, the median correlation with real answers was 0.00 for AI look-alikes, 0.16 for AI twins and 0.29 for the regression model, so none of them could stand in for real people.</p></div>
+      <div class="qa"><div class="qat">5 · Limits of evidence</div><div class="qaq">Isn't all of this what people say, not what they buy?</div><p>Yes, and it's the biggest limit of our research. Every survey measured stated intent, and no study tracked real repeat purchases. That's why the next step we propose is a store test, not a production line.</p></div>
+    </div>
   </div>
   <div class="rawwrap" id="appRaw" hidden>
     <div class="rawinfo"><div class="rawname" id="rawName"></div><p id="rawDesc"></p></div>
@@ -3033,6 +3070,8 @@ renderC('all');
     document.querySelector('.rawscroll').scrollTop=0;
   }
   function choose(v){
+    var qaBox=document.getElementById('appQA'); qaBox.hidden=(v!=='qa');
+    if(v==='qa'){ surv.hidden=true; rawBox.hidden=true; return; }
     if(v==='tab'){ surv.hidden=false; rawBox.hidden=true; return; }
     surv.hidden=true; rawBox.hidden=false; cur=v; page=0;
     document.getElementById('rawName').textContent=META[v].label;
