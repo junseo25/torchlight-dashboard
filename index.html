@@ -393,6 +393,8 @@ details.grp .body{margin-top:8px}
 .qa p{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink)}
 @media (max-width:800px){.qagrid{grid-template-columns:1fr}}
 
+.g2c .col .chart svg.pmap{max-height:164px;width:100%;display:block}
+
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:6px;color:#fff;
   padding:7px 11px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 18px rgba(42,32,30,.3)}
 #tip.on{opacity:1}
@@ -624,29 +626,38 @@ details.grp .body{margin-top:8px}
     </div>
     <div class="col">
       <div class="card chart">
-        <div class="xl">Positioning (conceptual, no plotted data)</div>
-        <h3>Where the drop would sit</h3>
-        <svg viewBox="0 0 520 232" role="img" aria-label="Conceptual 2x2: familiarity versus spicy identity">
-        <rect x="50" y="6" width="215" height="88" rx="6" fill="rgba(217,72,15,.14)" stroke="#d9480f"/>
-        <rect x="265" y="6" width="215" height="88" rx="6" style="fill:var(--tint-navy);stroke:var(--ink)" stroke-dasharray="5 4"/>
-        <rect x="50" y="94" width="215" height="88" rx="6" style="fill:var(--wash);stroke:var(--line)"/>
-        <rect x="265" y="94" width="215" height="88" rx="6" style="fill:var(--wash);stroke:var(--line)"/>
-        <foreignObject x="58" y="12" width="200" height="78"><div xmlns="http://www.w3.org/1999/xhtml" style="color:var(--ink);font:700 13px var(--sans);line-height:1.3">Takis, Flamin' Hot Cheetos, and where the drop would sit</div></foreignObject>
-        <foreignObject x="273" y="12" width="200" height="78"><div xmlns="http://www.w3.org/1999/xhtml" style="color:var(--ink);font:700 13px var(--sans);line-height:1.3">Open space buyers would reward</div></foreignObject>
-        <text x="265" y="212" text-anchor="middle" style="font-size:12px;fill:var(--muted);font-weight:600">Familiarity →</text>
-        <text x="50" y="198" style="font-size:11px;fill:var(--muted)">Low</text>
-        <text x="480" y="198" text-anchor="end" style="font-size:11px;fill:var(--muted)">High</text>
-        <text transform="translate(14,94) rotate(-90)" text-anchor="middle" style="font-size:12px;fill:var(--muted);font-weight:600">Spicy identity →</text>
-        <text x="44" y="20" text-anchor="end" style="font-size:11px;fill:var(--muted)">High</text>
-        <text x="44" y="180" text-anchor="end" style="font-size:11px;fill:var(--muted)">Low</text>
-      </svg>
+        <div class="xl">Perceptual map</div>
+        <h3>Where the five brands sit, and the space Torchlight would take</h3>
+        <svg class="pmap" viewBox="0 0 440 214" role="img" aria-label="Perceptual map of five spicy snack brands and Torchlight by familiarity and spiciness">
+        <line x1="34" y1="101" x2="430" y2="101" style="stroke:var(--ink)" stroke-width="2"/>
+        <line x1="232" y1="12" x2="232" y2="190" style="stroke:var(--ink)" stroke-width="2"/>
+        <text x="34" y="114" font-size="10" style="fill:var(--muted)">Low</text>
+        <text x="430" y="114" font-size="10" text-anchor="end" style="fill:var(--muted)">High</text>
+        <text x="227" y="21" font-size="10" text-anchor="end" style="fill:var(--muted)">High</text>
+        <text x="227" y="190" font-size="10" text-anchor="end" style="fill:var(--muted)">Low</text>
+        <text x="232" y="208" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--ink)">Familiar snack →</text>
+        <text transform="translate(12 101) rotate(-90)" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--ink)">Spicy snack →</text>
+        <circle cx="341.3" cy="40.1" r="31" style="fill:var(--tint-orange);stroke:var(--brand)" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="341.3" y="38.1" font-size="10" font-weight="700" text-anchor="middle" style="fill:var(--orange)">Torchlight</text>
+        <text x="341.3" y="51.1" font-size="10" font-weight="700" text-anchor="middle" style="fill:var(--orange)">Torchy's</text>
+        <circle cx="141.3" cy="37.1" r="5.5" style="fill:var(--ink)"/>
+        <text x="132.3" y="41.1" font-size="11" text-anchor="end" style="fill:var(--ink)">Takis</text>
+        <circle cx="157.2" cy="51.5" r="5.5" style="fill:var(--ink)"/>
+        <text x="148.2" y="55.5" font-size="11" text-anchor="end" style="fill:var(--ink)">Flamin' Hot Cheetos</text>
+        <circle cx="285.5" cy="88.5" r="5.5" style="fill:var(--ink)"/>
+        <text x="294.5" y="92.5" font-size="11" style="fill:var(--ink)">Doritos</text>
+        <circle cx="278.3" cy="146.2" r="5.5" style="fill:var(--ink)"/>
+        <text x="287.3" y="150.2" font-size="11" style="fill:var(--ink)">Lay's</text>
+        <circle cx="265.3" cy="161.2" r="5.5" style="fill:var(--ink)"/>
+        <text x="274.3" y="165.2" font-size="11" style="fill:var(--ink)">Pringles</text>
+        </svg>
       </div>
       <div class="card mstrip side">
     <div class="xl">Market check against the brief</div>
     <div class="tiles4 two">
       <div class="tile"><div class="t">~42%</div><div class="l">Frito-Lay + Barcel share of spicy items (brief claimed 75%)</div></div>
       <div class="tile"><div class="t">$2.4B vs. $5B</div><div class="l">Segment size, brief versus Conagra (different definitions)</div></div>
-      <div class="tile"><div class="t">6.9%</div><div class="l">Salty snack growth. The brief's 15% measured how popular spicy and global flavors are, not sales growth</div></div>
+      <div class="tile"><div class="t">6.9%</div><div class="l">Salty snack growth. The brief's 15% measured flavor popularity, not sales</div></div>
       <div class="tile"><div class="t">+7.7% / −1.9%</div><div class="l">Potato chips, dollars versus units (Milestone 1 market sources)</div></div>
     </div>
   </div>
