@@ -426,6 +426,18 @@ details.grp .body{margin-top:8px}
 .warn.safety b{flex:none;font:700 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
 .warn.safety+.sowhat{margin-top:5px}
 
+/* v19 related appendix */
+.related{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink)}
+.relh{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.relsub{margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+.relgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+a.rel{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+a.rel:hover,a.rel:focus{border-color:var(--orange);outline:none;background:var(--tint-orange)}
+.relk{font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+a.rel b{font:700 13.5px/1.25 var(--serif);color:var(--ink)}
+.relhow{font-size:12px;line-height:1.35;color:var(--muted)}
+@media (max-width:900px){.relgrid{grid-template-columns:1fr}}
+
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:6px;color:#fff;
   padding:7px 11px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .08s;box-shadow:0 6px 18px rgba(42,32,30,.3)}
 #tip.on{opacity:1}
@@ -531,6 +543,7 @@ details.grp .body{margin-top:8px}
     </table>
   </div>
   <div class="byline">Prepared for the Torchlight Snacks board by Angela Xu, Jamie Appelbaum, Jenna DiNardo, Jun Seo Lee and Sam Nguyen.</div>
+  <div class="related" data-rel="t1"></div>
 </section>
 
 <!-- TAB 2 -->
@@ -563,6 +576,7 @@ details.grp .body{margin-top:8px}
     </div>
   </div>
   <div class="info sowhat"><b>So what</b><span>The biggest group, 25.2%, already bought the brand before the limited edition came out, <em>so a drop mostly sells to existing customers.</em></span></div>
+  <div class="related" data-rel="e1"></div>
 </section>
 
 
@@ -588,6 +602,7 @@ details.grp .body{margin-top:8px}
     </div>
   </div>
   <div class="info sowhat"><b>So what</b><span>Only celebrity collaborations scored below viral buzz, <em>which makes hype a weak reason to launch.</em></span></div>
+  <div class="related" data-rel="e2"></div>
 </section>
 
 
@@ -624,6 +639,7 @@ details.grp .body{margin-top:8px}
     </div>
   </div>
   <div class="info sowhat"><b>So what</b><span>After price, heat was the biggest driver at 25.5%, more than double limited time (11.7%) or a social challenge (11.4%), <em>and shoppers preferred Mild to Hot.</em></span></div>
+  <div class="related" data-rel="e3"></div>
 </section>
 
 
@@ -693,6 +709,7 @@ details.grp .body{margin-top:8px}
   </div>
     </div>
   </div>
+  <div class="related" data-rel="t2"></div>
 </section>
 
 <!-- TAB 6 -->
@@ -724,6 +741,7 @@ details.grp .body{margin-top:8px}
     </div>
   </div>
   <div class="info sowhat"><b>So what</b><span>Holding the price at $2.99 matters more than any heat, protein or flavor choice, <em>even for people who eat Hot and Very hot snacks.</em></span></div>
+  <div class="related" data-rel="t3"></div>
 </section>
 
 
@@ -738,7 +756,7 @@ details.grp .body{margin-top:8px}
       <h3>Heat and price matter more than a social challenge or a limited-time offer</h3>
       <div class="rtbstat"><b>76.9%</b><span>of Sawtooth choices came down to price (51.4%) and heat (25.5%)</span></div>
       <div id="rb1"></div>
-      <div class="rtbnote">The class survey agrees. Of seven factors, people rated flavor (4.21 [4.15, 4.27]), price per bag (3.85 [3.77, 3.93]) and heat level (3.62 [3.54, 3.70]) the most important, on a 1 to 5 scale (n = 567).</div>
+      <div class="rtbnote">The class survey agrees. Of seven factors, people rated flavor (4.21 [4.15, 4.27]), price per bag (3.85 [3.78, 3.93]) and heat level (3.63 [3.55, 3.71]) the most important, on a 1 to 5 scale (n = 574, Milestone 7).</div>
       <div class="quote sm">"If it's a reasonable price and has some heat with an interesting flavor, I'll try it."<small>SURVEY RESPONSE</small></div>
       <div class="src">Sawtooth (n = 39) and class survey (567 after cleaning). Whiskers show the 95% CI.</div>
     </div>
@@ -766,6 +784,7 @@ details.grp .body{margin-top:8px}
   </div>
   <div class="warn safety"><b>Safety</b><span>Paqui's One Chip Challenge, the closest precedent, was withdrawn, a sign of the safety and reputation risk in a challenge drop (Milestone 1).</span></div>
   <div class="info sowhat"><b>So what</b><span>Any new Torchlight snack should prioritize <em>flavor and spice level at $2.99.</em></span></div>
+  <div class="related" data-rel="t4"></div>
 </section>
 
 
@@ -850,6 +869,7 @@ details.grp .body{margin-top:8px}
       <div class="src">From the class survey (567 after cleaning).</div>
     </div>
   </details>
+  <div class="related" data-rel="t5"></div>
 </section>
 
 <!-- TAB 9 -->
@@ -871,7 +891,7 @@ details.grp .body{margin-top:8px}
         <option value="qa4">Familiar brands win, so any new snack should carry the Torchlight name</option>
         <option value="qa5">Social media gets people to try a snack, not to choose it</option>
         <option value="qa6">$0.71 is what Mild is worth over Hot in the Sawtooth study</option>
-        <option value="qa7">A survey of 567 people backs up the 39-person Sawtooth study</option>
+        <option value="qa7">A survey of 574 people backs up the 39-person Sawtooth study</option>
         <option value="qa8">Heat lovers want Hot, but price matters even more to them</option>
         <option value="qa9">Open-Minded Experimenters are the only group not tied to familiar brands</option>
         <option value="qa10">The three segments come from clustering 434 heat-tolerant respondents</option>
@@ -3089,6 +3109,54 @@ renderC('all');
     W:420,labelW:130,valW:48,rowH:20,aria:'How much each factor matters when picking a limited edition'});
 })();
 
+
+/* Related appendix on every tab */
+(function(){
+  var REL={"t1": [["qa0", "The answer to the first pushback, with the 72%, 8.1% and 88.2% side by side"], ["qa1", "Where the 30% bar in \"What would change our answer\" comes from"], ["qa2", "Backs the closest option named in the table"], ["ms3", "How we got from 574 to the 567 respondents behind every survey number"], ["survey", "Every raw answer behind the headline numbers"]], "e1": [["sv:S1T4_Q1", "Every answer to the repeat-buying question, with margins of error"], ["qa3", "Shows the 8.1% stays far below 30% even at the top of its range"], ["qa14", "The one group that sticks more often, and why it still is not enough"], ["sv:S1T4_Q2b", "What buyers wrote about how the limited edition changed their buying"], ["trans", "The interviews behind the two interview quotes"]], "e2": [["sv:S2T4_Q3", "The full answer split behind the 70.4%"], ["sv:S2T4_Q2", "All eight factors with their means and confidence intervals"], ["qa4", "Answers whether brand preference works against Torchlight too"], ["qa5", "Answers the social media pushback"], ["ms1", "Why we wrote these three questions and what each was meant to show"]], "e3": [["ms7", "The scanned conjoint sheet with every utility and the $0.71 math"], ["util", "Every Sawtooth utility with its confidence interval"], ["imp", "The importance shares behind Exhibit D"], ["qa6", "The $0.71 calculation, step by step"], ["qa7", "How the 574-person survey backs the 39-person study"]], "t2": [["ms5", "Where the segments, the table numbers and the perceptual map come from"], ["qa9", "Why Open-Minded Experimenters are the target"], ["qa10", "How the segments were built and tested"], ["ms0", "The market sources behind the market check tiles"], ["qa11", "The answer if someone cites the brief's 15%"]], "t3": [["sv:cards", "Every answer for the nine snack cards behind Exhibit G"], ["qa2", "Why the closest option is a Hot Korean chili crisp at $2.99"], ["qa8", "Why heat lovers still need the $2.99 price"], ["ms7", "Sawtooth's price utilities, which point the same way"]], "t4": [["ms2", "The two ads we tested and the decision rule we set"], ["ms4", "The full A/B result behind the −0.03"], ["ab", "Every A/B rating from all 389 respondents"], ["qa12", "Answers whether a \"Limited Edition\" label creates urgency"], ["qa13", "Answers the celebrity or influencer question"], ["ms0", "The Paqui One Chip Challenge precedent behind the safety note"]], "t5": [["lpxh", "The full table behind the group check"], ["ms6", "How the AI respondents were compared with real ones"], ["real", "The real answers the AI respondents were checked against"], ["qa15", "Answers why AI respondents can't replace real ones"], ["qa14", "The weekly buyer result in more detail"], ["qa16", "Answers the \"what people say versus what they buy\" question"]]};
+  var sel=document.getElementById('appSel');
+  function label(v){
+    if(v.indexOf('sv:')===0) return null;
+    var o=sel.querySelector('option[value="'+v+'"]'); return o?o.textContent:v;
+  }
+  function kind(v){
+    if(v.indexOf('qa')===0) return 'Evidence';
+    if(v.indexOf('ms')===0) return 'Milestone';
+    if(v.indexOf('sv:')===0) return 'Survey question';
+    return 'Raw data';
+  }
+  function svShort(id){
+    var q=null; window.SURVEY.groups.forEach(function(g){ g.qs.forEach(function(x){ if(x.id===id) q=x; }); });
+    return q?q.short:id;
+  }
+  function open(v){
+    var b=document.querySelector('nav button[data-tab="t6"]'); if(b) b.click();
+    if(v.indexOf('sv:')===0){
+      sel.value='tab'; sel.dispatchEvent(new Event('change'));
+      var want=svShort(v.slice(3));
+      var items=[].slice.call(document.querySelectorAll('.qitem'));
+      var hit=items.filter(function(x){ return x.textContent.indexOf(want)===0; })[0];
+      if(hit) hit.click();
+    } else { sel.value=v; sel.dispatchEvent(new Event('change')); }
+    var m=document.querySelector('main'); if(m) m.scrollTop=0;
+  }
+  [].slice.call(document.querySelectorAll('.related[data-rel]')).forEach(function(box){
+    var list=REL[box.dataset.rel]||[];
+    var h=document.createElement('div'); h.className='relh'; h.textContent='Related appendix';
+    var sub=document.createElement('p'); sub.className='relsub'; sub.textContent='Open any of these to jump straight to it in the Appendix.';
+    var grid=document.createElement('div'); grid.className='relgrid';
+    list.forEach(function(r){
+      var a=document.createElement('a'); a.href='#t6'; a.className='rel';
+      var k=document.createElement('span'); k.className='relk'; k.textContent=kind(r[0]);
+      var t=document.createElement('b'); t.textContent=r[0].indexOf('sv:')===0?svShort(r[0].slice(3)):label(r[0]);
+      var p=document.createElement('span'); p.className='relhow'; p.textContent=r[1];
+      a.appendChild(k); a.appendChild(t); a.appendChild(p);
+      a.addEventListener('click',function(e){ e.preventDefault(); open(r[0]); });
+      grid.appendChild(a);
+    });
+    box.appendChild(h); box.appendChild(sub); box.appendChild(grid);
+  });
+})();
+
 /* 100-dot picture for 8.1% */
 (function(){
   var h='';
@@ -3098,7 +3166,7 @@ renderC('all');
 
 
 /* Likely board questions, one statement per view */
-var QA=[["Trying a limited edition once won't pay for a $12 million line", "e1", "1.1", "If 72% of Hot eaters would try a hotter limited snack, why not fund it?", "Trying once isn't what the line needs. It needs people to keep buying Torchlight, and almost nobody who bought a limited edition did that.", [["72%", "of Hot eaters would try a hotter snack if it were limited (84% of Very hot eaters)", "Hot ±7, n = 164 · Very hot ±12, n = 37 · class survey"], ["8.1%", "became regular buyers of a brand after buying its limited edition", "9 of 111, ±5.1 · question written by Section 1 Team 4"], ["88.2%", "of the 76 who actually bought a limited edition were regulars already or did not stick", "67 of 76, ±7.3 · class survey"]]], ["At least 30% repeat buying would change our answer", "t1", "1", "What would change your mind?", "Proof that at least 30% of people keep buying Torchlight over time after a drop. A store test that follows drop buyers would show it for far less than a production line.", [["30%", "is the repeat-buying level we set as the bar for funding", "team threshold, deck slide 2"], ["8.1%", "became regular buyers after a limited edition", "9 of 111, ±5.1 · class survey"], ["16%", "of weekly spicy-snack buyers became regulars, the best of any group", "±11, n = 45 · class survey"]]], ["A Hot Korean chili crisp with protein at $2.99 is the closest option", "t3", "3", "If not the drop, what should Torchlight do instead?", "Sell a Hot Korean chili crisp with a protein claim under the Torchlight name at $2.99. Each of those choices raised purchase likelihood in our target segment, and price was the one thing that cut it sharply.", [["+0.41", "Korean chili crisp, with +0.28 for 12g protein and +0.22 for Hot heat", "target segment, n = 112, all p ≤ 0.014 · deck slide 7"], ["−0.78", "for a $5.99 price instead of $2.99 in the same segment", "target segment, n = 112, p ≤ 0.014"], ["53.8%", "would buy the best $2.99 snack, and all three $2.99 snacks beat every pricier one", "±4.1, n = 567 · snack cards, class survey"]]], ["Even the high end of the 8.1% estimate is far below 30%", "e1", "1.1", "Isn't 8.1% based on a small group?", "The group is 111 people, so the estimate has a margin of error. The true rate is probably between 3% and 13%, and even 13% is less than half the 30% we'd need.", [["3% to 13%", "is the likely range for the true repeat-buying rate", "8.1% ±5.1, 9 of 111"], ["11.8%", "became regulars among the 76 who actually bought a limited edition", "9 of 76, ±7.3"], ["30%", "is the bar that would change our answer", "team threshold"]]], ["Familiar brands win, so any new snack should carry the Torchlight name", "e2", "1.2", "Torchlight isn't Doritos. Doesn't the 70.4% for known brands work against us too?", "It works against launching anything as a buzzy unknown, which is what a separate drop brand would be. Whatever trust Torchlight has, a new snack should borrow it.", [["70.4%", "chose a known brand over an unknown trending one at the same price", "81 of 115, ±8.3 · class survey"], ["12.2%", "chose the unknown trending brand", "14 of 115, ±6.0, binomial p < 0.001"], ["3.97", "out of 5 for how much knowing the brand matters", "95% CI [3.80, 4.13], n = 115"]]], ["Social media gets people to try a snack, not to choose it", "e2", "1.2", "56.4% say they'd try a snack they saw on social media. Doesn't viral marketing work?", "It gets a first try. When people actually chose between two limited editions, buzz ranked near the bottom and flavor ranked first.", [["56.4%", "would try a snack they saw on social media", "±4.1, n = 567 · class survey"], ["2.37", "out of 5 for going viral, against 4.68 for flavor", "viral CI [2.16, 2.59], flavor CI [4.56, 4.79], n = 115, paired t-test p < 0.001"], ["12.2%", "picked the unknown trending brand", "±6.0, n = 115"]]], ["$0.71 is what Mild is worth over Hot in the Sawtooth study", "e3", "1.3", "Where does the $0.71 come from?", "We turned the gap between Mild and Hot into dollars using how much each dollar of price cost a snack in the same study.", [["48.9", "utility points separate Mild (+24.5) from Hot (−24.5)", "Sawtooth, n = 39"], ["68.5", "points lost per dollar, since $2.99 to $5.99 costs 205.6 points", "Sawtooth, n = 39"], ["$0.71", "is 48.9 divided by 68.5, per bag", "assumes a dollar is worth the same from $2.99 to $5.99"]]], ["A survey of 567 people backs up the 39-person Sawtooth study", "e3", "1.3", "Sawtooth only had 39 students. Why trust it?", "On its own we wouldn't lean on it much. The class survey points the same way, with price and heat among the top factors and the $2.99 snacks on top.", [["51.4%", "of Sawtooth choices came down to price, and 25.5% to heat", "price CI [46.2, 56.6], heat CI [19.5, 31.5], n = 39"], ["3.85", "out of 5 for price per bag and 3.62 for heat, two of the top three of seven factors", "price CI [3.77, 3.93], heat CI [3.54, 3.70], n = 567"], ["3 of 3", "$2.99 snacks beat every $4.49 and $5.99 snack on purchase intent", "n = 567 · snack cards"]]], ["Heat lovers want Hot, but price matters even more to them", "t3", "3", "Heat lovers prefer Hot. Isn't recommending Mild wrong for them?", "For heat lovers, yes, Hot helps. A higher price hurts them three to four times as much, so the spice can go up but the price shouldn't.", [["+0.27", "for Hot heat among Hot and Very-hot eaters", "SE 0.05, n = 201 · snack cards"], ["−0.86", "for a $5.99 price among the same people", "SE 0.08, n = 201"], ["3.5×", "is how much more price costs our target segment than Hot heat adds", "−0.78 versus +0.22, n = 112 · deck slide 7"]]], ["Open-Minded Experimenters are the only group not tied to familiar brands", "t2", "2", "Why target Open-Minded Experimenters if they're only 30% of heat-tolerant respondents?", "They're the group most open to something new and the most likely to eat very hot snacks. Their small size is also part of why a $12 million line is too big a bet.", [["4.06", "out of 7 for going with a familiar brand, against 6.01 and 5.77 for the other groups", "n = 130, 157 and 147 · Milestone 7"], ["15.4%", "can comfortably eat very hot snacks, the highest of the three groups", "class survey · Milestone 7"], ["30.0%", "of the 434 heat-tolerant respondents in our segmentation", "130 of 434, 23% of all 567 · deck slides 3 and 4"]]], ["The three segments come from clustering 434 heat-tolerant respondents", "t2", "2", "How did you build the segments?", "We ran k-means clustering on everyone who likes Medium, Hot or Very hot heat. The groups split on heat tolerance but look alike on gender and income.", [["434", "heat-tolerant respondents, split 30.0%, 33.9% and 36.2% across the three groups", "class survey, 567 after cleaning · deck slides 3 and 4"], ["p < 0.001", "the groups differ in how much heat they can take", "chi-square test"], ["p = 0.20", "no real difference by gender, and p = 0.86 for income", "chi-square tests · Milestone 7"]]], ["The brief's 15% measured flavor popularity, not sales growth", "t2", "2", "The brief says spicy snacks are growing 15% a year. Doesn't that change things?", "That 15% tracks how popular spicy and global flavors are. Actual sales grew far more slowly, and much of the dollar growth came from higher prices.", [["6.9%", "salty snack growth", "Milestone 1 market sources"], ["+7.7%", "potato chip dollars, while units fell 1.9%", "Milestone 1 market sources"], ["~42%", "Frito-Lay and Barcel share of spicy items, not the 75% the brief claimed", "Milestone 1 market sources"]]], ["A \"Limited Edition\" label did not make people more likely to try", "t4", "4", "Doesn't a \"Limited Edition\" label create urgency?", "Not in our A/B test. The two ads scored almost exactly the same, and in Sawtooth the limited-time option explained only a small share of choices. Our Milestone 4 rule sends an inconclusive test to the Limited Edition message, so we would keep the label on any launch, but it is no reason to fund a $12 million line.", [["−0.03", "change in likelihood to try from adding the label", "95% CI [−0.37, 0.30], p = 0.85 · A/B test"], ["2.54", "out of 7 with the label, against 2.57 without it", "n = 194 and 195 · A/B test"], ["11.7%", "of Sawtooth choices came from limited time", "95% CI [9.0, 14.4], n = 39"]]], ["Shoppers want a food or restaurant partner, not a celebrity", "t4", "4", "What about a celebrity or influencer collaboration?", "People were drawn to tie-ins with another snack brand or a restaurant. Celebrities and social media creators barely registered.", [["34.2%", "ranked another snack or food brand first, and 31.5% a restaurant", "38 and 35 of 111, ±8.8 and ±8.6 · Section 1 Team 4 question"], ["1.8%", "ranked a celebrity first, and the same for a social media creator", "2 of 111 each, ±2.5"], ["1.90", "out of 5 for celebrity collaboration, the lowest of eight factors", "95% CI [1.71, 2.09], n = 115"]]], ["Weekly buyers stick more often, but not enough to fund the line", "t5", "5", "Weekly buyers became regulars at 16%. Isn't that a promising group?", "It's the best rate we found, but it rests on 45 people and is still about half our bar. It's worth watching in a store test.", [["16%", "of weekly spicy-snack buyers became regulars after a limited edition", "±11, n = 45 · class survey"], ["2×", "the overall rate of 8.1%", "9 of 111"], ["30%", "is the bar that would change our answer", "team threshold"]]], ["AI respondents could not stand in for real people", "t5", "5", "Why not use AI respondents to test more ideas cheaply?", "We checked. None of the three AI methods tracked real answers closely, so every finding in this dashboard rests on real people.", [["0.00", "median correlation with real answers for AI look-alikes", "52 questions, 152 held-back respondents"], ["0.16", "for AI twins", "52 questions"], ["0.29", "for the regression model, the best of the three", "52 questions · raw files in this Appendix"]]], ["Our research measures what people say, not what they buy", "t5", "5", "Isn't all of this what people say, not what they buy?", "Yes, and it's the biggest limit of our research. That's why the next step we propose is a store test, not a production line.", [["0", "studies tracked real repeat purchases", "survey, Sawtooth, A/B test and interviews all measured stated intent"], ["Hot", "is the hottest level any study tested", "nothing hotter than Hot was shown"], ["9", "interviews add depth but cannot be generalized", "interview transcripts in this Appendix"]]]];
+var QA=[["Trying a limited edition once won't pay for a $12 million line", "e1", "1.1", "If 72% of Hot eaters would try a hotter limited snack, why not fund it?", "Trying once isn't what the line needs. It needs people to keep buying Torchlight, and almost nobody who bought a limited edition did that.", [["72%", "of Hot eaters would try a hotter snack if it were limited (84% of Very hot eaters)", "Hot ±7, n = 164 · Very hot ±12, n = 37 · class survey"], ["8.1%", "became regular buyers of a brand after buying its limited edition", "9 of 111, ±5.1 · question written by Section 1 Team 4"], ["88.2%", "of the 76 who actually bought a limited edition were regulars already or did not stick", "67 of 76, ±7.3 · class survey"]]], ["At least 30% repeat buying would change our answer", "t1", "1", "What would change your mind?", "Proof that at least 30% of people keep buying Torchlight over time after a drop. A store test that follows drop buyers would show it for far less than a production line.", [["30%", "is the repeat-buying level we set as the bar for funding", "team threshold, deck slide 2"], ["8.1%", "became regular buyers after a limited edition", "9 of 111, ±5.1 · class survey"], ["16%", "of weekly spicy-snack buyers became regulars, the best of any group", "±11, n = 45 · class survey"]]], ["A Hot Korean chili crisp with protein at $2.99 is the closest option", "t3", "3", "If not the drop, what should Torchlight do instead?", "Sell a Hot Korean chili crisp with a protein claim under the Torchlight name at $2.99. Each of those choices raised purchase likelihood in our target segment, and price was the one thing that cut it sharply.", [["+0.41", "Korean chili crisp, with +0.28 for 12g protein and +0.22 for Hot heat", "target segment, n = 112, all p ≤ 0.014 · deck slide 7"], ["−0.78", "for a $5.99 price instead of $2.99 in the same segment", "target segment, n = 112, p ≤ 0.014"], ["53.8%", "would buy the best $2.99 snack, and all three $2.99 snacks beat every pricier one", "±4.1, n = 567 · snack cards, class survey"]]], ["Even the high end of the 8.1% estimate is far below 30%", "e1", "1.1", "Isn't 8.1% based on a small group?", "The group is 111 people, so the estimate has a margin of error. The true rate is probably between 3% and 13%, and even 13% is less than half the 30% we'd need.", [["3% to 13%", "is the likely range for the true repeat-buying rate", "8.1% ±5.1, 9 of 111"], ["11.8%", "became regulars among the 76 who actually bought a limited edition", "9 of 76, ±7.3"], ["30%", "is the bar that would change our answer", "team threshold"]]], ["Familiar brands win, so any new snack should carry the Torchlight name", "e2", "1.2", "Torchlight isn't Doritos. Doesn't the 70.4% for known brands work against us too?", "It works against launching anything as a buzzy unknown, which is what a separate drop brand would be. Whatever trust Torchlight has, a new snack should borrow it.", [["70.4%", "chose a known brand over an unknown trending one at the same price", "81 of 115, ±8.3 · class survey"], ["12.2%", "chose the unknown trending brand", "14 of 115, ±6.0, binomial p < 0.001"], ["3.97", "out of 5 for how much knowing the brand matters", "95% CI [3.80, 4.13], n = 115"]]], ["Social media gets people to try a snack, not to choose it", "e2", "1.2", "56.4% say they'd try a snack they saw on social media. Doesn't viral marketing work?", "It gets a first try. When people actually chose between two limited editions, buzz ranked near the bottom and flavor ranked first.", [["56.4%", "would try a snack they saw on social media", "±4.1, n = 567 · class survey"], ["2.37", "out of 5 for going viral, against 4.68 for flavor", "viral CI [2.16, 2.59], flavor CI [4.56, 4.79], n = 115, paired t-test p < 0.001"], ["12.2%", "picked the unknown trending brand", "±6.0, n = 115"]]], ["$0.71 is what Mild is worth over Hot in the Sawtooth study", "e3", "1.3", "Where does the $0.71 come from?", "We turned the gap between Mild and Hot into dollars using how much each dollar of price cost a snack in the same study.", [["48.9", "utility points separate Mild (+24.5) from Hot (−24.5)", "Sawtooth, n = 39"], ["68.5", "points lost per dollar, since $2.99 to $5.99 costs 205.6 points", "Sawtooth, n = 39"], ["$0.71", "is 48.9 divided by 68.5, per bag", "assumes a dollar is worth the same from $2.99 to $5.99"]]], ["A survey of 574 people backs up the 39-person Sawtooth study", "e3", "1.3", "Sawtooth only had 39 students. Why trust it?", "On its own we wouldn't lean on it much. The class survey points the same way, with price and heat among the top factors and the $2.99 snacks on top.", [["51.4%", "of Sawtooth choices came down to price, and 25.5% to heat", "price CI [46.2, 56.6], heat CI [19.5, 31.5], n = 39"], ["3.85", "out of 5 for price per bag and 3.63 for heat, two of the top three of seven factors", "price CI [3.78, 3.93], heat CI [3.55, 3.71], n = 574 · Milestone 7"], ["3 of 3", "$2.99 snacks beat every $4.49 and $5.99 snack on purchase intent", "n = 567 · snack cards"]]], ["Heat lovers want Hot, but price matters even more to them", "t3", "3", "Heat lovers prefer Hot. Isn't recommending Mild wrong for them?", "For heat lovers, yes, Hot helps. A higher price hurts them three to four times as much, so the spice can go up but the price shouldn't.", [["+0.27", "for Hot heat among Hot and Very-hot eaters", "SE 0.05, n = 201 · snack cards"], ["−0.86", "for a $5.99 price among the same people", "SE 0.08, n = 201"], ["3.5×", "is how much more price costs our target segment than Hot heat adds", "−0.78 versus +0.22, n = 112 · deck slide 7"]]], ["Open-Minded Experimenters are the only group not tied to familiar brands", "t2", "2", "Why target Open-Minded Experimenters if they're only 30% of heat-tolerant respondents?", "They're the group most open to something new and the most likely to eat very hot snacks. Their small size is also part of why a $12 million line is too big a bet.", [["4.06", "out of 7 for going with a familiar brand, against 6.01 and 5.77 for the other groups", "n = 130, 157 and 147 · Milestone 7"], ["15.4%", "can comfortably eat very hot snacks, the highest of the three groups", "class survey · Milestone 7"], ["30.0%", "of the 434 heat-tolerant respondents in our segmentation", "130 of 434, 23% of all 567 · deck slides 3 and 4"]]], ["The three segments come from clustering 434 heat-tolerant respondents", "t2", "2", "How did you build the segments?", "We ran k-means clustering on everyone who likes Medium, Hot or Very hot heat. The groups split on heat tolerance but look alike on gender and income.", [["434", "heat-tolerant respondents, split 30.0%, 33.9% and 36.2% across the three groups", "class survey, 567 after cleaning · deck slides 3 and 4"], ["p < 0.001", "the groups differ in how much heat they can take", "chi-square test"], ["p = 0.20", "no real difference by gender, and p = 0.86 for income", "chi-square tests · Milestone 7"]]], ["The brief's 15% measured flavor popularity, not sales growth", "t2", "2", "The brief says spicy snacks are growing 15% a year. Doesn't that change things?", "That 15% tracks how popular spicy and global flavors are. Actual sales grew far more slowly, and much of the dollar growth came from higher prices.", [["6.9%", "salty snack growth", "Milestone 1 market sources"], ["+7.7%", "potato chip dollars, while units fell 1.9%", "Milestone 1 market sources"], ["~42%", "Frito-Lay and Barcel share of spicy items, not the 75% the brief claimed", "Milestone 1 market sources"]]], ["A \"Limited Edition\" label did not make people more likely to try", "t4", "4", "Doesn't a \"Limited Edition\" label create urgency?", "Not in our A/B test. The two ads scored almost exactly the same, and in Sawtooth the limited-time option explained only a small share of choices. Our Milestone 4 rule sends an inconclusive test to the Limited Edition message, so we would keep the label on any launch, but it is no reason to fund a $12 million line.", [["−0.03", "change in likelihood to try from adding the label", "95% CI [−0.37, 0.30], p = 0.85 · A/B test"], ["2.54", "out of 7 with the label, against 2.57 without it", "n = 194 and 195 · A/B test"], ["11.7%", "of Sawtooth choices came from limited time", "95% CI [9.0, 14.4], n = 39"]]], ["Shoppers want a food or restaurant partner, not a celebrity", "t4", "4", "What about a celebrity or influencer collaboration?", "People were drawn to tie-ins with another snack brand or a restaurant. Celebrities and social media creators barely registered.", [["34.2%", "ranked another snack or food brand first, and 31.5% a restaurant", "38 and 35 of 111, ±8.8 and ±8.6 · Section 1 Team 4 question"], ["1.8%", "ranked a celebrity first, and the same for a social media creator", "2 of 111 each, ±2.5"], ["1.90", "out of 5 for celebrity collaboration, the lowest of eight factors", "95% CI [1.71, 2.09], n = 115"]]], ["Weekly buyers stick more often, but not enough to fund the line", "t5", "5", "Weekly buyers became regulars at 16%. Isn't that a promising group?", "It's the best rate we found, but it rests on 45 people and is still about half our bar. It's worth watching in a store test.", [["16%", "of weekly spicy-snack buyers became regulars after a limited edition", "±11, n = 45 · class survey"], ["2×", "the overall rate of 8.1%", "9 of 111"], ["30%", "is the bar that would change our answer", "team threshold"]]], ["AI respondents could not stand in for real people", "t5", "5", "Why not use AI respondents to test more ideas cheaply?", "We checked. None of the three AI methods tracked real answers closely, so every finding in this dashboard rests on real people.", [["0.00", "median correlation with real answers for AI look-alikes", "52 questions, 152 held-back respondents"], ["0.16", "for AI twins", "52 questions"], ["0.29", "for the regression model, the best of the three", "52 questions · raw files in this Appendix"]]], ["Our research measures what people say, not what they buy", "t5", "5", "Isn't all of this what people say, not what they buy?", "Yes, and it's the biggest limit of our research. That's why the next step we propose is a store test, not a production line.", [["0", "studies tracked real repeat purchases", "survey, Sawtooth, A/B test and interviews all measured stated intent"], ["Hot", "is the hottest level any study tested", "nothing hotter than Hot was shown"], ["9", "interviews add depth but cannot be generalized", "interview transcripts in this Appendix"]]]];
 var qaCur=0;
 function showQA(i){
   qaCur=i; var q=QA[i];
